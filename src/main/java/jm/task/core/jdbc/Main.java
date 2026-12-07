@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) throws SQLException {
         // реализуйте алгоритм здесь
 
-        Util.get();
+        Util.open();
         UserDao userDao = new UserDaoJDBCImpl();
 
         userDao.createUsersTable();

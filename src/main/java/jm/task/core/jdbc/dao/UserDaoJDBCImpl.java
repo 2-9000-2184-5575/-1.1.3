@@ -10,8 +10,9 @@ import java.util.List;
 
 public class UserDaoJDBCImpl implements UserDao {
 
-    private static final UserDaoJDBCImpl INSTANCE = new UserDaoJDBCImpl();
-    public static final Connection CONNECTION = Util.get();
+    public UserDaoJDBCImpl() {
+    }
+
     public static final String REMOVE_USER_SQL = """
             DELETE FROM User 
             WHERE id = ?
@@ -42,15 +43,11 @@ public class UserDaoJDBCImpl implements UserDao {
             TRUNCATE TABLE User
             """;
 
-    public static UserDaoJDBCImpl getInstance() {
-        return INSTANCE;
-    }
 
-    public UserDaoJDBCImpl() {
-    }
-
+    @Override
     public void createUsersTable() {
-        try (var preparedStatement = CONNECTION.prepareStatement(CREATE_USER_TABLE_SQL)) {
+        try (Connection connection = Util.open();
+             var preparedStatement = connection.prepareStatement(CREATE_USER_TABLE_SQL)) {
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             throw new DaoException(e);
@@ -58,8 +55,10 @@ public class UserDaoJDBCImpl implements UserDao {
 
     }
 
+    @Override
     public void dropUsersTable() {
-        try (var preparedStatement = CONNECTION.prepareStatement(DROP_USERS_TABLE_SQL)) {
+        try (Connection connection = Util.open();
+             var preparedStatement = connection.prepareStatement(DROP_USERS_TABLE_SQL)) {
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             throw new DaoException(e);
@@ -67,8 +66,10 @@ public class UserDaoJDBCImpl implements UserDao {
 
     }
 
+    @Override
     public void saveUser(String name, String lastName, byte age) {
-        try (var preparedStatement = CONNECTION.prepareStatement(SAVE_USER_SQL, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection connection = Util.open();
+             var preparedStatement = connection.prepareStatement(SAVE_USER_SQL, Statement.RETURN_GENERATED_KEYS)) {
             preparedStatement.setString(1, name);
             preparedStatement.setString(2, lastName);
             preparedStatement.setByte(3, age);
@@ -81,8 +82,10 @@ public class UserDaoJDBCImpl implements UserDao {
 
     }
 
+    @Override
     public void removeUserById(long id) {
-        try (var preparedStatement = CONNECTION.prepareStatement(REMOVE_USER_SQL)) {
+        try (Connection connection = Util.open();
+             var preparedStatement = connection.prepareStatement(REMOVE_USER_SQL)) {
             preparedStatement.setLong(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -92,8 +95,10 @@ public class UserDaoJDBCImpl implements UserDao {
 
     }
 
+    @Override
     public List<User> getAllUsers() {
-        try (var preparedStatement = CONNECTION.prepareStatement(GET_All_USER_SQL)) {
+        try (Connection connection = Util.open();
+             var preparedStatement = connection.prepareStatement(GET_All_USER_SQL)) {
             var resultSet = preparedStatement.executeQuery();
             List<User> userList = new ArrayList<>();
 //              User user = null;
@@ -116,8 +121,10 @@ public class UserDaoJDBCImpl implements UserDao {
 
     }
 
+    @Override
     public void cleanUsersTable() {
-        try (var preparedStatement = CONNECTION.prepareStatement(CLEAN_USERS_TABLE_SQL)) {
+        try (Connection connection = Util.open();
+             var preparedStatement = connection.prepareStatement(CLEAN_USERS_TABLE_SQL)) {
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             throw new DaoException(e);
