@@ -14,7 +14,7 @@ public class UserDaoJDBCImpl implements UserDao {
     }
 
     public static final String REMOVE_USER_SQL = """
-            DELETE FROM User 
+            DELETE FROM User
             WHERE id = ?
             """;
     public static final String SAVE_USER_SQL = """
