@@ -8,10 +8,12 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 public class UserDaoHibernateImpl implements UserDao {
 
     private static final SessionFactory SESSION_FACTORY = Util.getSessionFactory();
+    public static final Logger LOGGER = Logger.getLogger(UserDaoHibernateImpl.class.getName());
 
     public UserDaoHibernateImpl() {
 
@@ -87,8 +89,10 @@ public class UserDaoHibernateImpl implements UserDao {
         try {
             transaction = session.beginTransaction();
             User user = session.get(User.class, id);
-            session.remove(user);
-            transaction.commit();
+            if (user != null) {
+                session.remove(user);
+                transaction.commit();
+            }
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
@@ -105,6 +109,7 @@ public class UserDaoHibernateImpl implements UserDao {
             transaction = session.beginTransaction();
             List<User> userList = session.createQuery("from User", User.class).getResultList();
             transaction.commit();
+            LOGGER.info("Список пользователей: " + userList);
             return userList;
         } catch (Exception e) {
             if (transaction != null) {

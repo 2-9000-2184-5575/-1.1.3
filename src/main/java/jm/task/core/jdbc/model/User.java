@@ -1,8 +1,5 @@
 package jm.task.core.jdbc.model;
 
-import org.hibernate.annotations.GeneratorType;
-
-import javax.annotation.processing.Generated;
 import javax.persistence.*;
 import java.util.Objects;
 

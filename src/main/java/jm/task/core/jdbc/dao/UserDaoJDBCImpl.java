@@ -74,8 +74,6 @@ public class UserDaoJDBCImpl implements UserDao {
             preparedStatement.setString(2, lastName);
             preparedStatement.setByte(3, age);
             preparedStatement.executeUpdate();
-            //var generatedKeys = preparedStatement.getGeneratedKeys();
-
         } catch (SQLException e) {
             throw new DaoException(e);
         }
@@ -101,7 +99,6 @@ public class UserDaoJDBCImpl implements UserDao {
              var preparedStatement = connection.prepareStatement(GET_All_USER_SQL)) {
             var resultSet = preparedStatement.executeQuery();
             List<User> userList = new ArrayList<>();
-//              User user = null;
             while (resultSet.next()) {
                 userList.add(buildUser(resultSet));
             }
@@ -113,7 +110,6 @@ public class UserDaoJDBCImpl implements UserDao {
 
     private User buildUser(ResultSet resultSet) throws SQLException {
         return new User(
-                //resultSet.getLong("id"),
                 resultSet.getString("name"),
                 resultSet.getString("lastName"),
                 resultSet.getByte("age")
